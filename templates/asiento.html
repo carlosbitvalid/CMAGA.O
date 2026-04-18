@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Asiento</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📋 Asiento N° {{ asiento[3] }}</h2>
+
+        <a href="/asiento/{{ asiento[0] }}/pdf" class="btn btn-danger">
+            📄 Descargar PDF
+        </a>
+    </div>
+
+    <!-- DATOS GENERALES -->
+    <div class="card p-3 mb-4">
+        <h5>Datos Generales</h5>
+        <p><strong>Obra:</strong> {{ obra[1] }}</p>
+        <p><strong>Entidad:</strong> {{ obra[4] }}</p>
+        <p><strong>Fecha:</strong> {{ asiento[2] }}</p>
+    </div>
+
+    <!-- AVANCE -->
+    <div class="card p-3 mb-4">
+        <h5>Avance de Obra</h5>
+
+        <ul>
+        {% for linea in asiento[4].split('\n') %}
+            {% if linea.strip() %}
+                <li>{{ linea }}</li>
+            {% endif %}
+        {% endfor %}
+        </ul>
+    </div>
+
+    <!-- METRADOS -->
+    <div class="card p-3 mb-4">
+        <h5>Metrados</h5>
+
+        <table class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Partida</th>
+                    <th>Descripción</th>
+                    <th>Unidad</th>
+                    <th>Cantidad</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for m in metrados %}
+                <tr>
+                    <td>{{ m[0] }}</td>
+                    <td>{{ m[1] }}</td>
+                    <td>{{ m[2] }}</td>
+                    <td>{{ m[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- MATERIALES -->
+    <div class="card p-3 mb-4">
+        <h5>Materiales</h5>
+
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Material</th>
+                    <th>Tipo</th>
+                    <th>Cantidad</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for mat in materiales %}
+                <tr>
+                    <td>{{ mat[0] }}</td>
+                    <td>{{ mat[1] }}</td>
+                    <td>{{ mat[2] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- OBSERVACIONES -->
+    <div class="card p-3 mb-4">
+        <h5>Observaciones</h5>
+
+        <ul>
+        {% for linea in asiento[5].split('\n') %}
+            {% if linea.strip() %}
+                <li>{{ linea }}</li>
+            {% endif %}
+        {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>

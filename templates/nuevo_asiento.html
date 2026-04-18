@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nuevo Asiento</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">📝 Nuevo Asiento de Obra</h2>
+
+    <form action="/guardar_asiento" method="POST">
+
+        <input type="hidden" name="obra_id" value="{{ obra_id }}">
+
+        <!-- DATOS GENERALES -->
+        <div class="card p-3 mb-4">
+            <h5>Datos Generales</h5>
+
+            <label>Fecha:</label>
+            <input type="date" name="fecha" class="form-control mb-3" required>
+        </div>
+
+        <!-- AVANCE -->
+        <div class="card p-3 mb-4">
+            <h5>Avance de Obra</h5>
+
+            <textarea name="avance" rows="4" class="form-control"
+                placeholder="Cada actividad en una línea"></textarea>
+        </div>
+
+        <!-- METRADOS -->
+        <div class="card p-3 mb-4">
+            <h5>Metrados</h5>
+
+            <input type="text" name="partida" class="form-control mb-2" placeholder="Partida">
+            <input type="text" name="descripcion" class="form-control mb-2" placeholder="Descripción">
+            <input type="text" name="unidad" class="form-control mb-2" placeholder="Unidad">
+            <input type="number" step="any" name="cantidad_metrado" class="form-control mb-2" placeholder="Cantidad">
+        </div>
+
+        <!-- MATERIALES -->
+        <div class="card p-3 mb-4">
+            <h5>Materiales</h5>
+
+            <div id="materiales-container">
+                <div class="row mb-2">
+                    <div class="col">
+                        <input type="text" name="material[]" class="form-control" placeholder="Material" oninput="sugerirMaterial(this)">
+                    </div>
+                    <div class="col">
+                        <select name="tipo[]" class="form-control">
+                            <option value="ingreso">Ingreso</option>
+                            <option value="salida">Salida</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <input type="number" step="any" name="cantidad[]" class="form-control" placeholder="Cantidad">
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-secondary" onclick="agregarMaterial()">➕ Agregar Material</button>
+        </div>
+
+        <!-- OBSERVACIONES -->
+        <div class="card p-3 mb-4">
+            <h5>Observaciones</h5>
+
+            <textarea name="observaciones" rows="3" class="form-control"
+                placeholder="Cada observación en una línea"></textarea>
+        </div>
+
+        <!-- BOTÓN -->
+        <button type="submit" class="btn btn-success w-100">
+            💾 Guardar Asiento
+        </button>
+
+    </form>
+
+</div>
+
+<!-- SCRIPT MATERIALES -->
+<script>
+function agregarMaterial() {
+    const container = document.getElementById("materiales-container");
+
+    const div = document.createElement("div");
+    div.classList.add("row", "mb-2");
+
+    div.innerHTML = `
+        <div class="col">
+            <input type="text" name="material[]" class="form-control" placeholder="Material" oninput="sugerirMaterial(this)">
+        </div>
+        <div class="col">
+            <select name="tipo[]" class="form-control">
+                <option value="ingreso">Ingreso</option>
+                <option value="salida">Salida</option>
+            </select>
+        </div>
+        <div class="col">
+            <input type="number" step="any" name="cantidad[]" class="form-control" placeholder="Cantidad">
+        </div>
+    `;
+
+    container.appendChild(div);
+}
+</script>
+
+</body>
+</html>

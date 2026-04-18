@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CMAGA.O</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <h1 class="mb-4 text-center">🚧 CMAGA.O</h1>
+
+    <div class="card p-4 mb-4">
+        <h4>Crear nueva obra</h4>
+
+        <form action="/crear" method="POST">
+            <input class="form-control mb-2" type="text" name="nombre" placeholder="Nombre de la obra" required>
+            <input class="form-control mb-2" type="text" name="entidad" placeholder="Entidad ejecutora" required>
+            <input class="form-control mb-2" type="text" name="ubicacion" placeholder="Ubicación" required>
+            <input class="form-control mb-2" type="date" name="fecha" required>
+
+            <button class="btn btn-primary">Guardar</button>
+        </form>
+    </div>
+
+    <div class="card p-4">
+        <h4>Lista de obras</h4>
+
+        <ul class="list-group">
+            {% for obra in obras %}
+                <li class="list-group-item">
+                    <strong>{{ obra[1] }}</strong><br>
+                    {{ obra[2] }} - {{ obra[3] }}<br>
+                    <small>Entidad: {{ obra[4] }}</small><br>
+                    <a class="btn btn-sm btn-success mt-2" href="/obra/{{ obra[0] }}">Entrar</a>
+                </li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+</div>
+
+</body>
+</html>
